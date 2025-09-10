@@ -1,0 +1,11 @@
+
+# Application configuration for production environment
+
+quarkus:
+  datasource:
+    db-kind: postgresql
+    username: postgres
+    password: postgres
+    jdbc:
+      url: jdbc:postgresql://localhost:5434/db-user
+      max-size: 16
