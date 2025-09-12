@@ -1,4 +1,25 @@
 
 quarkus:
+
+  # Root logger configuration
+  log:
+    level: INFO
+    console:
+      enable: true
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} [%t] %-5p %c{2.} - %s%e%n"
+    file:
+      enable: true
+      path: logs/quarkus-logger.log
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} [%t] %-5p %c{2.} - %s%e%n"
+      rotation:
+        max-file-size: 10M
+        max-backup-index: 30
+        file-suffix: .yyyy-MM-dd
+        path: logs/archive/quarkus-logger.log
+    category:
+      "com.example":
+        level: TRACE
+
+  # HTTP server configuration
   http:
     port: 8084
