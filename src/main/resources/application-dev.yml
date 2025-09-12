@@ -3,14 +3,31 @@
 
 quarkus:
   datasource:
-    db-kind: h2
-    username: sa
-    password: sa
+    db-kind: ${DB_KIND:h2}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:sa}
     jdbc:
-      url: jdbc:h2:mem:db-user;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-      max-size: 16
+      url: ${JDBC_URL:jdbc:h2:mem:db-user;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+      max-size: ${JDBC_MAX_SIZE:16}
   hibernate-orm:
     database:
       generation: drop-and-create
     log:
       sql: true
+
+  rest-client:
+    # Configuration for the external address lookup service
+
+    "com.example.adapter.out.rest.FindAddressByPostalCodeClient":
+      url: ${VIACEP_URL:https://viacep.com.br/ws}
+      connect-timeout: ${VIACEP_CONNECT_TIMEOUT:5000}
+      read-timeout: ${VIACEP_READ_TIMEOUT:5000}
+      scope: Singleton
+
+   # Configuration for the external email service
+
+    "com.example.adapter.out.rest.EmailServiceClient":
+      url: ${EMAIL_SERVICE_URL:http://localhost:8083/api/v1/emails}
+      connect-timeout: ${EMAIL_SERVICE_CONNECT_TIMEOUT:5000}
+      read-timeout: ${EMAIL_SERVICE_READ_TIMEOUT:5000}
+      scope: Singleton

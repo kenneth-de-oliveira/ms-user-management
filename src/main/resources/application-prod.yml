@@ -3,9 +3,26 @@
 
 quarkus:
   datasource:
-    db-kind: postgresql
-    username: postgres
-    password: postgres
+    db-kind: ${DB_KIND:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
     jdbc:
-      url: jdbc:postgresql://localhost:5434/db-user
-      max-size: 16
+      url: ${JDBC_URL:}
+      max-size: ${JDBC_MAX_SIZE:}
+
+  rest-client:
+    # Configuration for the external address lookup service
+
+    "com.example.adapter.out.rest.FindAddressByPostalCodeClient":
+      url: ${VIACEP_URL:}
+      connect-timeout: ${VIACEP_CONNECT_TIMEOUT:}
+      read-timeout: ${VIACEP_READ_TIMEOUT:}
+      scope: Singleton
+
+    # Configuration for the external email service
+
+    "com.example.adapter.out.rest.EmailServiceClient":
+      url: ${EMAIL_SERVICE_URL:}
+      connect-timeout: ${EMAIL_SERVICE_CONNECT_TIMEOUT:}
+      read-timeout: ${EMAIL_SERVICE_READ_TIMEOUT:}
+      scope: Singleton
