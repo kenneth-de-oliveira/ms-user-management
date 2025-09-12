@@ -7,8 +7,11 @@ import com.example.application.core.port.in.FindUserPortIn;
 import com.example.common.mapper.UserMapper;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import static jakarta.ws.rs.core.Response.Status.CREATED;
 
 @Slf4j
 @Path("/api/v1/users")
@@ -22,13 +25,15 @@ public class UserResourceAdapterIn {
     private final UserMapper mapper;
 
     @POST
-    public UserResponse create(UserRequest userRequest) {
+    public Response create(UserRequest userRequest) {
         log.info("Creating user: {}", userRequest);
         var user = mapper.toDomain(userRequest);
         user = createUserPortIn.create(user);
         var userResponse = mapper.toResponse(user);
-        log.info("Created user: {}", user);
-        return userResponse;
+        log.info("Created user: {}", userResponse);
+        return Response.status(CREATED)
+                .entity(userResponse)
+                .build();
     }
 
     @GET
