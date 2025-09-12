@@ -6,7 +6,6 @@ import com.example.application.core.port.out.FindAddressByPostalCodePortOut;
 import com.example.common.mapper.AddressMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
@@ -35,10 +34,8 @@ public class FindAddressByPostalCodeAdapterOut implements FindAddressByPostalCod
                     return address;
                 },
                 ex -> {
-                    if (ex instanceof NotFoundException) {
-                        handleMessageException("Error finding address by postal code", ex);
-                        throw new RuntimeException("Error finding address by postal code: " + ex.getMessage());
-                    }
+                    handleMessageException("Error finding address by postal code", ex);
+                    throw new RuntimeException("Error finding address by postal code: " + ex.getMessage());
                 }
         );
     }
