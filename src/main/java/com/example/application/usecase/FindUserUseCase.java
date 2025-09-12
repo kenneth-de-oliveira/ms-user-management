@@ -14,7 +14,7 @@ public class FindUserUseCase implements FindUserPortIn {
 
     @Override
     public User findByDocument(String document) {
-        return findUserPortOut.findByDocument(document).orElseThrow(() -> new RuntimeException("Student not Found"));
+        return findUserPortOut.findByDocument(document).orElseThrow(() -> new RuntimeException("User not Found"));
     }
 
 }

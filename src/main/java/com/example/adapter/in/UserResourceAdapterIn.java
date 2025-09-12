@@ -3,11 +3,9 @@ package com.example.adapter.in;
 import com.example.adapter.in.dto.UserRequest;
 import com.example.adapter.in.dto.UserResponse;
 import com.example.application.core.port.in.CreateUserPortIn;
+import com.example.application.core.port.in.FindUserPortIn;
 import com.example.common.mapper.UserMapper;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 public class UserResourceAdapterIn {
 
     private final CreateUserPortIn createUserPortIn;
+    private final FindUserPortIn findUserPortIn;
     private final UserMapper mapper;
 
     @POST
@@ -29,6 +28,15 @@ public class UserResourceAdapterIn {
         user = createUserPortIn.create(user);
         var userResponse = mapper.toResponse(user);
         log.info("Created user: {}", user);
+        return userResponse;
+    }
+
+    @GET
+    public UserResponse findByDocument(@QueryParam("document") String document) {
+        log.info("Finding user by document: {}", document);
+        var user = findUserPortIn.findByDocument(document);
+        var userResponse = mapper.toResponse(user);
+        log.info("Found user: {}", user);
         return userResponse;
     }
 
