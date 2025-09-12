@@ -10,7 +10,7 @@ import lombok.ToString;
 
 @Getter
 @Setter
-@Entity(name = "address")
+@Entity(name = "tb_address")
 @ToString
 public class AddressEntity {
 

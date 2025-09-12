@@ -11,7 +11,7 @@ import org.hibernate.validator.constraints.br.CPF;
 
 @Getter
 @Setter
-@Entity(name = "student")
+@Entity(name = "tb_user")
 @ToString
 public class UserEntity {
 
