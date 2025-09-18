@@ -3,7 +3,7 @@ package com.example.adapter.out;
 import com.example.adapter.out.rest.EmailServiceClient;
 import com.example.application.core.dto.Email;
 import com.example.application.core.port.out.EmailServicePortOut;
-import com.example.common.mapper.EmailMapper;
+import com.example.shared.mapper.EmailMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import lombok.RequiredArgsConstructor;

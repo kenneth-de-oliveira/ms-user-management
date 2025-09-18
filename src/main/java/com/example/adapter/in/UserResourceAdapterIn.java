@@ -4,7 +4,7 @@ import com.example.adapter.in.dto.UserRequest;
 import com.example.adapter.in.dto.UserResponse;
 import com.example.application.core.port.in.CreateUserPortIn;
 import com.example.application.core.port.in.FindUserPortIn;
-import com.example.common.mapper.UserMapper;
+import com.example.shared.mapper.UserMapper;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;

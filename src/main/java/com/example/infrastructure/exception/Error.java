@@ -1,4 +1,4 @@
-package com.example.framework.exception;
+package com.example.infrastructure.exception;
 
 import lombok.Builder;
 import lombok.Data;

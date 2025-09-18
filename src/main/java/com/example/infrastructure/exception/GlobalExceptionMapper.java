@@ -1,4 +1,4 @@
-package com.example.framework.exception;
+package com.example.infrastructure.exception;
 
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.NotAllowedException;

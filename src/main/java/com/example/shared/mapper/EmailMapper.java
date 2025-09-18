@@ -1,4 +1,4 @@
-package com.example.common.mapper;
+package com.example.shared.mapper;
 
 import com.example.adapter.out.rest.dto.EmailRequest;
 import com.example.application.core.dto.Email;

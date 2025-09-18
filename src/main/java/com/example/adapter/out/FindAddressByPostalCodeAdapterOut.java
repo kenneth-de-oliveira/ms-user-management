@@ -3,7 +3,7 @@ package com.example.adapter.out;
 import com.example.adapter.out.rest.FindAddressByPostalCodeClient;
 import com.example.application.core.domain.Address;
 import com.example.application.core.port.out.FindAddressByPostalCodePortOut;
-import com.example.common.mapper.AddressMapper;
+import com.example.shared.mapper.AddressMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import lombok.RequiredArgsConstructor;

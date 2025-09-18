@@ -3,7 +3,7 @@ package com.example.adapter.out;
 import com.example.adapter.out.repository.UserRepository;
 import com.example.application.core.domain.User;
 import com.example.application.core.port.out.FindUserPortOut;
-import com.example.common.mapper.UserMapper;
+import com.example.shared.mapper.UserMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

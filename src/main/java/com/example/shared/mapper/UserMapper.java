@@ -1,4 +1,4 @@
-package com.example.common.mapper;
+package com.example.shared.mapper;
 
 import com.example.adapter.in.dto.UserRequest;
 import com.example.adapter.in.dto.UserResponse;
