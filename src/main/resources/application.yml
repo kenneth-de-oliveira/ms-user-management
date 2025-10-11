@@ -1,6 +1,9 @@
 
 quarkus:
 
+  application:
+    name: ms-user-management
+
   # Root logger configuration
   log:
     level: INFO
@@ -22,4 +25,4 @@ quarkus:
 
   # HTTP server configuration
   http:
-    port: 8084
+    port: 8081

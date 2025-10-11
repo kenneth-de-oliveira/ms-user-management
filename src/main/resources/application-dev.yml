@@ -27,7 +27,7 @@ quarkus:
    # Configuration for the external email service
 
     "com.example.adapter.out.rest.EmailServiceClient":
-      url: ${EMAIL_SERVICE_URL:http://localhost:8083/api/v1/emails}
+      url: ${EMAIL_SERVICE_URL:http://localhost:8080/api/v1/emails}
       connect-timeout: ${EMAIL_SERVICE_CONNECT_TIMEOUT:5000}
       read-timeout: ${EMAIL_SERVICE_READ_TIMEOUT:5000}
       scope: Singleton
